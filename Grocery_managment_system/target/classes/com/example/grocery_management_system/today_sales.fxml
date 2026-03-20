@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" style="-fx-padding:16;"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.grocery_management_system.controller.TodaySalesController">
+
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <Label text="Today's Sales" style="-fx-font-size:16; -fx-font-weight:bold;"/>
+        <Button text="Refresh" onAction="#refresh"/>
+    </HBox>
+
+    <Label fx:id="summaryLabel" text="" style="-fx-font-weight:bold; -fx-font-size:13;"/>
+
+    <TableView fx:id="salesTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colID"    text="Sale ID"      prefWidth="90"/>
+            <TableColumn fx:id="colDate"  text="Date / Time"  prefWidth="220"/>
+            <TableColumn fx:id="colTotal" text="Total (Rs.)"  prefWidth="150"/>
+            <TableColumn fx:id="colUser"  text="Cashier"      prefWidth="160"/>
+        </columns>
+        <placeholder><Label text="No sales recorded today yet."/></placeholder>
+    </TableView>
+</VBox>

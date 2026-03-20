@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" style="-fx-padding:16;"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.grocery_management_system.controller.StockController">
+
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <Label text="Stock Alerts" style="-fx-font-size:16; -fx-font-weight:bold;"/>
+        <Button text="Refresh" onAction="#refresh"/>
+    </HBox>
+
+    <Label fx:id="countLabel" text="" style="-fx-font-weight:bold; -fx-text-fill:#e74c3c;"/>
+    <Label text="Products below minimum stock are shown below. Select one and enter a quantity to restock it."
+           style="-fx-text-fill:gray; -fx-font-size:12;" wrapText="true"/>
+
+    <TableView fx:id="stockTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colName"     text="Product Name"  prefWidth="240"/>
+            <TableColumn fx:id="colCategory" text="Category"      prefWidth="130"/>
+            <TableColumn fx:id="colQty"      text="Current Stock" prefWidth="120"/>
+            <TableColumn fx:id="colMin"      text="Min Required"  prefWidth="120"/>
+        </columns>
+        <placeholder><Label text="All products have sufficient stock."/></placeholder>
+    </TableView>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="Restock selected product by:"/>
+        <TextField fx:id="restockQtyField" promptText="quantity" prefWidth="100"/>
+        <Button text="Restock" onAction="#restock"/>
+        <Label fx:id="statusLabel" text=""/>
+    </HBox>
+</VBox>

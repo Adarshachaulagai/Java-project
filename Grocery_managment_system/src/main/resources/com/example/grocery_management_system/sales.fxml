@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" style="-fx-padding:16;"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.grocery_management_system.controller.SalesController">
+
+    <Label text="Sales / Billing" style="-fx-font-size:16; -fx-font-weight:bold;"/>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="Product:" style="-fx-font-weight:bold;"/>
+        <ComboBox fx:id="productCombo" prefWidth="320" HBox.hgrow="ALWAYS"/>
+        <Label text="Qty:" style="-fx-font-weight:bold;"/>
+        <TextField fx:id="qtyField" prefWidth="80" promptText="1"/>
+        <Button text="Add to Cart" onAction="#addToCart" style="-fx-font-weight:bold;"/>
+    </HBox>
+
+    <TableView fx:id="cartTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colProduct"   text="Product Name"     prefWidth="280"/>
+            <TableColumn fx:id="colUnitPrice" text="Unit Price (Rs.)" prefWidth="150"/>
+            <TableColumn fx:id="colQty"       text="Qty"             prefWidth="80"/>
+            <TableColumn fx:id="colSubtotal"  text="Subtotal (Rs.)"  prefWidth="150"/>
+        </columns>
+        <placeholder><Label text="Cart is empty — select a product and click Add to Cart."/></placeholder>
+    </TableView>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label fx:id="totalLabel" text="Total: Rs. 0.00"
+               style="-fx-font-size:16; -fx-font-weight:bold;"/>
+        <HBox HBox.hgrow="ALWAYS"/>
+        <Label fx:id="messageLabel" text=""/>
+        <Button text="Remove Item"   onAction="#removeFromCart"/>
+        <Button text="Clear Cart"    onAction="#clearCart"/>
+        <Button text="Complete Sale" onAction="#completeSale"
+                style="-fx-font-weight:bold;"/>
+    </HBox>
+</VBox>

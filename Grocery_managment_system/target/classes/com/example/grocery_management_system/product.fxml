@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" style="-fx-padding:16;"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.grocery_management_system.controller.ProductController">
+
+    <Label text="Products" style="-fx-font-size:16; -fx-font-weight:bold;"/>
+
+    <HBox spacing="8">
+        <TextField fx:id="searchField" promptText="Search by name or category..." prefWidth="300" HBox.hgrow="ALWAYS"/>
+        <Button text="Search"          onAction="#search"/>
+        <Button text="Refresh"         onAction="#refresh"/>
+        <Button text="Delete Selected" onAction="#deleteSelected" style="-fx-text-fill:red;"/>
+    </HBox>
+
+    <Label text="(Red rows = low stock)" style="-fx-text-fill:gray; -fx-font-size:11;"/>
+
+    <TableView fx:id="productTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colID"       text="ID"          prefWidth="50"/>
+            <TableColumn fx:id="colName"     text="Name"        prefWidth="200"/>
+            <TableColumn fx:id="colCategory" text="Category"    prefWidth="120"/>
+            <TableColumn fx:id="colPrice"    text="Price (Rs.)" prefWidth="100"/>
+            <TableColumn fx:id="colQty"      text="Quantity"    prefWidth="90"/>
+            <TableColumn fx:id="colMin"      text="Min Stock"   prefWidth="90"/>
+        </columns>
+        <placeholder><Label text="No products found."/></placeholder>
+    </TableView>
+
+    <Separator/>
+    <Label text="Edit Selected Product:" style="-fx-font-weight:bold;"/>
+
+    <GridPane hgap="12" vgap="8">
+        <Label text="Name:"      GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="editName"     GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="240"/>
+        <Label text="Category:"  GridPane.rowIndex="0" GridPane.columnIndex="2" style="-fx-padding:0 0 0 16;"/>
+        <TextField fx:id="editCategory" GridPane.rowIndex="0" GridPane.columnIndex="3" prefWidth="180"/>
+
+        <Label text="Price:"     GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="editPrice"    GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Quantity:"  GridPane.rowIndex="1" GridPane.columnIndex="2" style="-fx-padding:0 0 0 16;"/>
+        <TextField fx:id="editQty"      GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+        <Label text="Min Stock:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="editMin"      GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Save Changes" onAction="#saveEdit"/>
+        <Label fx:id="statusLabel" text=""/>
+    </HBox>
+</VBox>
